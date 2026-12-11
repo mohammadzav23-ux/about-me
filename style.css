@@ -1,0 +1,179 @@
+/* Mohammad Javed — About Me
+   Original design: a "field notebook" feel — warm paper background,
+   deep green ink (a nod to UNT), a single amber accent rule, serif
+   display type for headings and a clean sans for body text.
+   No frameworks, no web fonts, no build step. */
+
+:root {
+  --paper: #faf7f0;
+  --ink: #1e2b24;
+  --ink-soft: #43534a;
+  --green: #14532d;
+  --green-bright: #1b7a43;
+  --amber: #d97706;
+  --rule: #e3dccb;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--green);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 2rem;
+  border-bottom: 3px solid var(--amber);
+}
+
+.kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  line-height: 1.05;
+  color: var(--green);
+}
+
+.tagline {
+  margin: 1rem 0 0;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+/* ---------- Main column ---------- */
+
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem 2rem;
+}
+
+section {
+  padding: 1.75rem 0 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+section:last-child {
+  border-bottom: none;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  color: var(--green);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--green-bright);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+  color: var(--amber);
+}
+
+/* ---------- Interest list as cards ---------- */
+
+.interest-list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.interest-list li {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--green-bright);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.interest-list strong {
+  color: var(--green);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 34rem) {
+  .masthead {
+    padding-top: 2.75rem;
+  }
+
+  body {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Reduced motion / print ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .skip-link {
+    display: none;
+  }
+}
